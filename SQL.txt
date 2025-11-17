@@ -11,3 +11,183 @@ model	speed	hd
 1232	450	    8.0
 1232	450	    10.0
 1260	500	    10.0
+
+Задание 2.
+Найдите производителей принтеров. Вывести: maker
+
+SELECT DISTINCT maker
+FROM product
+WHERE type='printer'
+
+Результат выполнения Вашего запроса:
+maker
+A
+D
+E
+
+Задание 3.
+Найдите номер модели, объем памяти и размеры экранов ПК-блокнотов, цена которых превышает 1000 дол.
+
+SELECT model, ram, screen FROM laptop
+WHERE price>1000
+
+Результат выполнения Вашего запроса:
+model	ram	screen
+1750	128	14
+1298	64	15
+1752	128	14
+
+Задание 4.
+Найдите все записи таблицы Printer для цветных принтеров.
+
+SELECT *
+FROM printer
+WHERE color='y'
+
+Результат выполнения Вашего запроса:
+code	model	color	type	price
+3	1434	y	Jet	290.0000
+2	1433	y	Jet	270.0000
+
+Задание 5.
+Найдите номер модели, скорость и размер жесткого диска ПК, имеющих 12x или 24x CD и цену менее 600 дол.
+
+SELECT model, speed, hd
+FROM pc
+WHERE (cd='12x' or cd='24x') and price<600
+
+Результат выполнения Вашего запроса:
+model	speed	hd
+1232	500	10.0
+1232	450	8.0
+1232	450	10.0
+1260	500	10.0
+
+Задание 6.
+Для каждого производителя, выпускающего ПК-блокноты c объёмом жесткого диска не менее 10 Гбайт, найти скорости таких ПК-блокнотов. Вывод: производитель, скорость.
+
+SELECT DISTINCT Product.maker, Laptop.speed
+FROM Product, Laptop 
+WHERE Laptop.model = Product.model AND Laptop.hd >= 10 AND Product.TYPE = 'laptop'
+
+Результат выполнения Вашего запроса:
+maker	speed
+A	450
+A	600
+A	750
+B	750
+
+Задание 7.
+Найдите номера моделей и цены всех имеющихся в продаже продуктов (любого типа) производителя B (латинская буква).
+
+SELECT DISTINCT product.model, price
+FROM Product JOIN pc ON product.model = pc.model WHERE maker = 'B'
+UNION
+SELECT DISTINCT product.model, price
+FROM product JOIN laptop ON product.model=laptop.model WHERE maker='B'
+UNION
+SELECT DISTINCT product.model, price
+FROM product JOIN printer ON product.model=printer.model WHERE maker='B'
+
+
+model	price
+1121	850.0000
+1750	1200.0000
+
+Задание 8.
+Найдите производителя, выпускающего ПК, но не ПК-блокноты.
+
+SELECT DISTINCT maker
+FROM product
+WHERE type = 'pc'
+EXCEPT
+SELECT DISTINCT maker
+FROM product
+WHERE type = 'laptop'
+
+maker
+E
+
+Задание 9.
+Найдите производителей ПК с процессором не менее 450 Мгц. Вывести: Maker
+
+SELECT DISTINCT maker
+FROM product JOIN pc ON product.model=pc.model
+WHERE pc.speed>=450
+
+Результат выполнения Вашего запроса:
+maker
+A
+B
+E
+
+Задание 10.
+Найдите модели принтеров, имеющих самую высокую цену. Вывести: model, price
+
+SELECT model, price
+FROM printer
+WHERE price = (select max(price) from printer)
+
+model	price
+1288	400.0000
+1276	400.0000
+
+Задание 11.
+Найдите среднюю скорость ПК.
+
+SELECT avg(speed)
+FROM pc
+
+Результат выполнения Вашего запроса:
+608
+
+Задание 12.
+Найдите среднюю скорость ПК-блокнотов, цена которых превышает 1000 дол.
+
+SELECT avg(speed)
+FROM laptop
+WHERE price > 1000
+
+Результат выполнения Вашего запроса:
+700
+
+Задание 13.
+Найдите среднюю скорость ПК, выпущенных производителем A.
+
+SELECT avg(speed)
+FROM pc join product on product.model =pc.model
+WHERE maker='A'
+
+Результат выполнения Вашего запроса:
+606
+
+Задание 14.
+Найдите класс, имя и страну для кораблей из таблицы Ships, имеющих не менее 10 орудий.
+
+SELECT ships.class,name,country 
+FROM ships left join classes on ships.class = classes.class
+WHERE numGuns >= 10
+
+Результат выполнения Вашего запроса:
+class	        name	        country
+Tennessee	    California	    USA
+North Carolina	North Carolina	USA
+North Carolina	South Dakota	USA
+Tennessee	    Tennessee	    USA
+North Carolina	Washington	    USA
+
+Задание 15.
+Найдите размеры жестких дисков, совпадающих у двух и более PC. Вывести: HD
+
+SELECT hd
+FROM pc group by hd
+having count(hd) >1
+
+Результат выполнения Вашего запроса:
+hd
+5.0
+8.0
+10.0
+14.0
+20.0
+
